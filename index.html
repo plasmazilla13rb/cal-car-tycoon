@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f5f2">
+  <title>Cal’s Car Factory Tycoon</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="factory.css">
+  <link rel="stylesheet" href="models.css">
+  <link rel="stylesheet" href="brands.css">
+  <link rel="stylesheet" href="model-fixes.css">
+  <link rel="stylesheet" href="game-over.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Cal's Car Factory Tycoon home"><span class="brand-mark">C</span><span>CAL’S <b>CAR FACTORY</b></span></a>
+      <span class="edition">TYCOON EDITION <span class="live-dot"></span></span>
+    </header>
+
+    <section class="intro">
+      <div class="eyebrow"><span class="eyebrow-line"></span> YOUR FACTORY. YOUR CALL.</div>
+      <h1>Make a little<br><em>car</em> history.</h1>
+      <p>Thirty days to turn a small garage into a big business.<br>Build smart, price sharp, and keep the wheels turning.</p>
+    </section>
+
+    <section class="dashboard" aria-label="Factory dashboard">
+      <div class="stats">
+        <div class="stat"><span class="stat-label">DAY</span><div class="stat-main"><strong id="dayNumber">01</strong><span class="stat-muted">/ 30</span></div><div class="progress"><span id="progressFill"></span></div></div>
+        <div class="stat cash-stat"><span class="stat-label">CASH ON HAND</span><div class="stat-main"><strong id="cashValue">$100</strong><span class="cash-icon">↗</span></div><span class="stat-note">Available to run your factory</span></div>
+        <div class="stat"><span class="stat-label">FACTORY LOT</span><div class="stat-main"><strong id="stockValue">0</strong><span class="car-icon">▰</span></div><span class="stat-note">Finished and ready to ship</span></div>
+        <div class="stat showroom-stat"><span class="stat-label">SHOWROOM LOT</span><div class="stat-main"><strong id="showroomValue">0</strong><span class="car-icon">✳</span></div><span class="stat-note">Waiting for customers</span></div>
+      </div>
+
+      <div class="workspace">
+        <section class="panel decisions">
+          <div class="panel-heading"><div><span class="section-kicker">THE DAILY PLAN</span><h2 id="planHeading">Set up day 1</h2></div><span class="gear-icon">✳</span></div>
+          <div class="controls">
+            <div class="field"><span class="field-title">Build today <span>01</span></span><span class="field-help">Choose a mix of models for your assembly line</span>
+              <div class="model-build-grid">
+                <label class="model-build"><span class="model-swatch sedan"></span><span class="brand-label">Alder</span><span class="model-name">Sedan</span><span class="model-cost">$35</span><input id="build-sedan" aria-label="Sedans to build" type="number" min="0" step="1" value="1" inputmode="numeric"></label>
+                <label class="model-build"><span class="model-swatch suv"></span><span class="brand-label">Trailcrest</span><span class="model-name">SUV</span><span class="model-cost">$45</span><input id="build-suv" aria-label="SUVs to build" type="number" min="0" step="1" value="0" inputmode="numeric"></label>
+                <label class="model-build"><span class="model-swatch pickup"></span><span class="brand-label">Redrock</span><span class="model-name">Pickup</span><span class="model-cost">$45</span><input id="build-pickup" aria-label="Pickups to build" type="number" min="0" step="1" value="0" inputmode="numeric"></label>
+                <label class="model-build"><span class="model-swatch wagon"></span><span class="brand-label">Willoway</span><span class="model-name">Wagon</span><span class="model-cost">$35</span><input id="build-wagon" aria-label="Wagons to build" type="number" min="0" step="1" value="0" inputmode="numeric"></label>
+                <label class="model-build"><span class="model-swatch hatchback"></span><span class="brand-label">Pebble</span><span class="model-name">Hatchback</span><span class="model-cost">$30</span><input id="build-hatchback" aria-label="Hatchbacks to build" type="number" min="0" step="1" value="0" inputmode="numeric"></label>
+              </div>
+            </div>
+            <label class="field" for="priceInput"><span class="field-title">Showroom price <span>02</span></span><span class="field-help">One sticker price for every model in your showroom</span><span class="input-wrap money-input"><span>$</span><input id="priceInput" type="number" min="1" step="5" value="80" inputmode="numeric"><span>each</span></span></label>
+            <label class="field" for="adInput"><span class="field-title">Advertising budget <span>03</span></span><span class="field-help">Get the word out and bring in more buyers</span><span class="input-wrap money-input"><span>$</span><input id="adInput" type="number" min="0" step="5" value="0" inputmode="numeric"><span>today</span></span></label>
+          </div>
+          <div class="cost-strip"><span><span class="cost-dot"></span> TODAY’S UPFRONT COST</span><strong id="upfrontCost">$60</strong></div>
+          <p class="error-message" id="errorMessage" role="alert" aria-live="polite"></p>
+          <button class="run-button" id="runDayButton">Run the factory <span>→</span></button>
+          <div class="rule-note"><span>✦</span> Cars stay in the factory lot until you ship them.</div>
+          <div class="ship-controls">
+            <div class="ship-heading"><span>SHIP TO SHOWROOM</span><span id="shipAvailable">0 ready</span></div>
+            <div class="ship-fields"><label class="select-wrap"><span class="sr-only">Model to ship</span><select id="shipModel" aria-label="Model to ship"><option value="sedan">Alder Sedan</option><option value="suv">Trailcrest SUV</option><option value="pickup">Redrock Pickup</option><option value="wagon">Willoway Wagon</option><option value="hatchback">Pebble Hatchback</option></select></label><span class="ship-available-model" id="modelAvailable">0 in lot</span><label class="ship-quantity"><span class="sr-only">Quantity to ship</span><input id="shipQuantity" type="number" min="1" step="1" value="1" inputmode="numeric"></label></div>
+            <button class="ship-button" id="shipButton" disabled>Load flatbed &amp; ship <span>↗</span></button>
+            <p class="ship-message" id="shipMessage" aria-live="polite">Build a car, then send it to the showroom.</p>
+          </div>
+        </section>
+
+        <section class="panel report-panel" aria-live="polite">
+          <div class="panel-heading report-heading"><div><span class="section-kicker">FACTORY FLOOR</span><h2 id="reportTitle">Your day, at a glance.</h2></div><span class="report-badge" id="reportBadge">READY</span></div>
+          <div class="factory-scene" id="factoryScene" aria-label="Factory assembly line and showroom flatbed" aria-live="polite">
+            <div class="scene-sky"><span class="scene-sun"></span><span class="scene-cloud cloud-one"></span><span class="scene-cloud cloud-two"></span></div>
+            <div class="factory-building"><span class="factory-smoke"></span><span class="factory-roof"></span><span class="factory-name">CAL’S<br>FACTORY</span><span class="factory-door"></span><span class="factory-window"></span></div>
+            <div class="conveyor"><span class="conveyor-dashes"></span><div class="build-cars" id="buildCars"></div></div>
+            <div class="loading-ramp"></div>
+            <div class="shipping-road"><div class="shipping-truck" id="shippingTruck"><span class="truck-bed" id="truckCargo"></span><span class="truck-cab"></span><i class="truck-wheel wheel-one"></i><i class="truck-wheel wheel-two"></i><i class="truck-wheel wheel-three"></i></div></div>
+            <div class="scene-caption" id="sceneCaption">Build cars, then load the flatbed for the showroom.</div>
+          </div>
+          <div id="emptyReport" class="empty-report"><div class="report-art"><span class="sun"></span><span class="road"></span><span class="mini-car">▰</span></div><p>Your first shift is waiting.</p><span>Make your plan, then start the line.</span></div>
+          <div id="dailyReport" class="daily-report hidden">
+            <div class="report-grid"><div><span>SHOWROOM SALES</span><strong id="soldResult">0</strong></div><div><span>REVENUE</span><strong id="revenueResult">$0</strong></div><div><span>FACTORY EXPENSES</span><strong id="expensesResult">$0</strong></div><div class="profit-cell"><span>DAY’S PROFIT</span><strong id="profitResult">$0</strong></div></div>
+            <div class="cash-result"><span><i></i> Remaining cash</span><strong id="remainingResult">$100</strong></div>
+            <div class="report-message" id="reportMessage"></div>
+            <div class="next-day-note" id="nextDayNote">Nice work. Tune tomorrow’s plan and keep the momentum going.</div>
+          </div>
+          <div class="ledger"><div><span>BUILD COSTS</span><b>$30–$45 / car</b></div><div><span>SHOWROOM STOCK</span><b>Sells each day</b></div><div><span>RUN LENGTH</span><b>30 days</b></div></div>
+        </section>
+      </div>
+      <footer><span>CAL’S CAR FACTORY TYCOON</span><span>Built one good decision at a time <b>✳</b></span></footer>
+    </section>
+  </main>
+  <section class="game-over-overlay hidden" id="gameOverOverlay" role="dialog" aria-modal="true" aria-labelledby="gameOverTitle">
+    <div class="game-over-card">
+      <div class="game-over-sun">✳</div>
+      <span class="section-kicker">A LITTLE FACTORY PAUSE</span>
+      <h2 id="gameOverTitle">The cash drawer’s run dry.</h2>
+      <p id="gameOverMessage">Every great garage has a bumpy day. Want to give Cal’s factory another go?</p>
+      <div class="game-over-cash"><span>CASH LEFT</span><strong id="gameOverCash">$0</strong></div>
+      <div class="game-over-actions"><button class="restart-button" id="restartButton">Start a fresh run <span>↻</span></button><button class="quit-button" id="quitButton">Quit game <span>×</span></button></div>
+      <p class="quit-note hidden" id="quitNote" role="status">This browser keeps tabs open. You can close this tab now.</p>
+      <div class="game-over-road"><span class="game-over-car"></span></div>
+    </div>
+  </section>
+  <script src="game.js"></script>
+</body>
+</html>
